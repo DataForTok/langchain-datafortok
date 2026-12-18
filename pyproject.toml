@@ -5,12 +5,12 @@ build-backend = "hatchling.build"
 [project]
 name = "langchain-datafortok"
 version = "0.1.0"
-description = "An integration package connecting DataForTok (public TikTok data API) and LangChain"
+description = "LangChain tools for the DataForTok TikTok API: fetch public TikTok profiles and videos as JSON from your agent. Free test keys at datafortok.com."
 license = "MIT"
 license-files = ["LICENSE"]
 readme = "README.md"
 authors = [{ name = "DataForTok", email = "info@datafortok.com" }]
-keywords = ["langchain", "tiktok", "tiktok-api", "datafortok", "agents", "tools"]
+keywords = ["langchain", "langgraph", "tiktok", "tiktok-api", "tiktok-data", "tiktok-scraper", "ai-agents", "agents", "tools", "social-media", "influencer-marketing", "api", "datafortok"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
@@ -30,10 +30,9 @@ dependencies = [
 
 [project.urls]
 Homepage = "https://datafortok.com"
-Documentation = "https://github.com/DataForTok/langchain-datafortok#readme"
+Documentation = "https://datafortok.com/docs"
 Repository = "https://github.com/DataForTok/langchain-datafortok"
 Issues = "https://github.com/DataForTok/langchain-datafortok/issues"
-"API reference" = "https://datafortok.com/docs"
 
 [dependency-groups]
 test = [
