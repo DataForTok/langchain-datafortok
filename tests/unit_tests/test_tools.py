@@ -9,14 +9,16 @@ from langchain_core.tools import BaseTool
 from langchain_tests.unit_tests import ToolsUnitTests
 
 from langchain_datafortok import (
-    DataForTokCommentsTool,
     DataForTokProfileTool,
-    DataForTokProfileVideosTool,
-    DataForTokSearchTool,
     DataForTokToolkit,
     DataForTokVideoTool,
 )
-from langchain_datafortok.tools import DataForTokBaseTool
+from langchain_datafortok.tools import (
+    DataForTokBaseTool,
+    DataForTokCommentsTool,
+    DataForTokProfileVideosTool,
+    DataForTokSearchTool,
+)
 from tests.unit_tests.conftest import SAMPLE_PROFILE, FakeApi, make_job
 
 KEY = "sk_test_unit"
@@ -205,13 +207,7 @@ def test_toolkit_shares_settings() -> None:
         api_key=KEY, base_url="https://api.example.com", timeout=30
     )
     tools = toolkit.get_tools()
-    assert [t.name for t in tools] == [
-        "tiktok_profile",
-        "tiktok_video",
-        "tiktok_comments",
-        "tiktok_search",
-        "tiktok_profile_videos",
-    ]
+    assert [t.name for t in tools] == ["tiktok_profile", "tiktok_video"]
     for tool in tools:
         assert isinstance(tool, DataForTokBaseTool)
         assert tool.base_url == "https://api.example.com"

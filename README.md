@@ -2,7 +2,7 @@
 
 This package contains the LangChain integration with [DataForTok](https://datafortok.com), the TikTok data API built for AI agents: public data only, no TikTok login, pay per result.
 
-It gives a LangChain or LangGraph agent five tools for public TikTok data, built on the official [`datafortok`](https://pypi.org/project/datafortok/) Python client.
+It gives a LangChain or LangGraph agent two tools for public TikTok data, profiles and videos, built on the official [`datafortok`](https://pypi.org/project/datafortok/) Python client.
 
 ## Installation
 
@@ -29,13 +29,10 @@ A test key (`sk_test_...`, created under Dashboard → API keys) returns sample 
 |---|---|---|
 | `DataForTokProfileTool` | `tiktok_profile` | Public profile of a TikTok user: name, bio, avatar and follower, like and video counts |
 | `DataForTokVideoTool` | `tiktok_video` | One public TikTok video or photo post by URL: caption, author, play, like, comment, share and save counts, duration, cover and media URLs, sound, hashtags, mentions and location |
-| `DataForTokCommentsTool` | `tiktok_comments` | Top-level comments on a public TikTok video, in TikTok's order |
-| `DataForTokSearchTool` | `tiktok_search` | Public TikTok videos matching a keyword, in TikTok's search order |
-| `DataForTokProfileVideosTool` | `tiktok_profile_videos` | A TikTok user's most recent public videos, pinned first, then newest first |
 
-`DataForTokToolkit` returns all five with one key.
+`DataForTokToolkit` returns both with one key.
 
-Each tool waits for its job (up to `timeout`, default 120 s) and answers with compact JSON for the model: `results`, `unavailable` (set when TikTok has no data for the item, e.g. a deleted or private video), `nextCursor` (pass it back as `cursor` for the next page) and `creditsCharged`. The whole job is attached as the tool message's `artifact`. API errors such as `insufficient_credits` come back to the agent as an error tool message with the API's error code.
+Each tool waits for its job (up to `timeout`, default 120 s) and answers with compact JSON for the model: `results`, `unavailable` (set when TikTok has no data for the item, e.g. a deleted or private video) and `creditsCharged`. The whole job is attached as the tool message's `artifact`. API errors such as `insufficient_credits` come back to the agent as an error tool message with the API's error code.
 
 ## Use a tool directly
 

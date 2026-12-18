@@ -1,10 +1,7 @@
 from langchain_datafortok import __all__
 
 EXPECTED_ALL = [
-    "DataForTokCommentsTool",
     "DataForTokProfileTool",
-    "DataForTokProfileVideosTool",
-    "DataForTokSearchTool",
     "DataForTokToolkit",
     "DataForTokVideoTool",
     "__version__",

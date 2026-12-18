@@ -1,4 +1,4 @@
-"""DataForTok toolkit: all five TikTok tools with one API key."""
+"""DataForTok toolkit: the TikTok profile and video tools with one API key."""
 
 from __future__ import annotations
 
@@ -9,10 +9,7 @@ from pydantic import Field, SecretStr
 from langchain_datafortok.tools import (
     DEFAULT_BASE_URL,
     DEFAULT_TIMEOUT,
-    DataForTokCommentsTool,
     DataForTokProfileTool,
-    DataForTokProfileVideosTool,
-    DataForTokSearchTool,
     DataForTokVideoTool,
 )
 
@@ -50,8 +47,7 @@ class DataForTokToolkit(BaseToolkit):
         ```
 
         ```txt
-        tiktok_profile, tiktok_video, tiktok_comments, tiktok_search,
-        tiktok_profile_videos
+        tiktok_profile, tiktok_video
         ```
 
     Use within an agent:
@@ -72,7 +68,7 @@ class DataForTokToolkit(BaseToolkit):
     timeout: float = DEFAULT_TIMEOUT
 
     def get_tools(self) -> list[BaseTool]:
-        """The five DataForTok tools, sharing this toolkit's key and settings."""
+        """The profile and video tools, sharing this toolkit's key and settings."""
         settings = {
             "api_key": self.api_key,
             "base_url": self.base_url,
@@ -81,7 +77,4 @@ class DataForTokToolkit(BaseToolkit):
         return [
             DataForTokProfileTool(**settings),
             DataForTokVideoTool(**settings),
-            DataForTokCommentsTool(**settings),
-            DataForTokSearchTool(**settings),
-            DataForTokProfileVideosTool(**settings),
         ]
