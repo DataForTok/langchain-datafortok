@@ -110,7 +110,7 @@ def test_default_base_url(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def test_profile_request_and_output(fake_api: FakeApi) -> None:
-    fake_api.reply(200, make_job([SAMPLE_PROFILE], creditsCharged=4))
+    fake_api.reply(200, make_job([SAMPLE_PROFILE], creditsCharged=2))
     tool = DataForTokProfileTool(api_key=KEY)
 
     message = tool.invoke(_tool_call(tool, {"username": "tiktok"}))
@@ -126,14 +126,14 @@ def test_profile_request_and_output(fake_api: FakeApi) -> None:
         "results": [SAMPLE_PROFILE],
         "unavailable": None,
         "nextCursor": None,
-        "creditsCharged": 4,
+        "creditsCharged": 2,
     }
     assert message.artifact["id"] == "job_test"
 
 
 def test_video_unavailable_is_not_an_error(fake_api: FakeApi) -> None:
     unavailable = {"reason": "not_found", "message": "No such video"}
-    fake_api.reply(200, make_job([], unavailable=unavailable, creditsCharged=4))
+    fake_api.reply(200, make_job([], unavailable=unavailable, creditsCharged=0))
     tool = DataForTokVideoTool(api_key=KEY)
 
     content = json.loads(tool.invoke({"url": VIDEO_URL}))

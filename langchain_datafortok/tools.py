@@ -407,7 +407,7 @@ class DataForTokSearchTool(DataForTokBaseTool):
 
 
 class DataForTokProfileVideosTool(DataForTokBaseTool):
-    """A TikTok user's most recent public videos.
+    """A TikTok user's public videos, newest first.
 
     Setup:
         Install `langchain-datafortok` and set `DATAFORTOK_API_KEY`.
@@ -422,8 +422,8 @@ class DataForTokProfileVideosTool(DataForTokBaseTool):
 
     name: str = "tiktok_profile_videos"
     description: str = (
-        "A TikTok user's most recent public videos: pinned videos first, then newest "
-        "first, each with the same fields as a video detail."
+        "A TikTok user's public videos, newest first, each with the same fields as a "
+        "video detail; pinned videos are marked where they fall in that order."
     )
     args_schema: type[BaseModel] = ProfileVideosInput
     scraper: ClassVar[ScraperName] = "tiktok_profile_videos"

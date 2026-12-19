@@ -1,8 +1,8 @@
 # langchain-datafortok
 
-This package contains the LangChain integration with [DataForTok](https://datafortok.com), the TikTok data API built for AI agents: public data only, no TikTok login, pay per result.
+This package contains the LangChain integration with [DataForTok](https://datafortok.com): public TikTok data for AI agents, with a spending cap you can set on every key and a reason for every empty result.
 
-It gives a LangChain or LangGraph agent two tools for public TikTok data, profiles and videos, built on the official [`datafortok`](https://pypi.org/project/datafortok/) Python client.
+It gives a LangChain or LangGraph agent two tools for public TikTok data, profiles and videos, built on the official [`datafortok`](https://pypi.org/project/datafortok/) Python client. This package covers profile and video; the API's profile videos endpoint is live and coming to this package.
 
 ## Installation
 
@@ -10,7 +10,7 @@ It gives a LangChain or LangGraph agent two tools for public TikTok data, profil
 pip install -U langchain-datafortok
 ```
 
-Python 3.11+. Create an API key at [datafortok.com/signup](https://datafortok.com/signup) (400 free credits once you confirm your email address, no card needed) and set it:
+Python 3.11+. Create an API key at [datafortok.com/signup](https://datafortok.com/signup) (200 free credits once you confirm your email address, no card needed) and set it:
 
 ```bash
 export DATAFORTOK_API_KEY="sk_live_..."
@@ -64,7 +64,7 @@ print(result["messages"][-1].content)
 
 ## Cost
 
-Every result costs 4 credits; a job that fails costs nothing. Packs and current prices: [datafortok.com/pricing](https://datafortok.com/pricing). Media URLs in results (avatars, covers, video files) expire after about 48 hours: download what you need to keep.
+Each profile or video costs 2 credits. When TikTok answers that the item has no data, the job succeeds with no results and is free; a job that fails costs nothing. Packs and current prices: [datafortok.com/pricing](https://datafortok.com/pricing). Media URLs in results (avatars, covers, video files) expire after about 48 hours: download what you need to keep.
 
 ## Links
 
