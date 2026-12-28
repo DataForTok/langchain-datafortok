@@ -2,6 +2,8 @@
 
 This package contains the LangChain integration with [DataForTok](https://datafortok.com): public TikTok data for AI agents, with a spending cap you can set on every key and a reason for every empty result.
 
+**Live today: profile, video, profile videos. Coming soon: comments, search.** [datafortok.com](https://datafortok.com) · [Docs](https://datafortok.com/docs) · [Pricing](https://datafortok.com/pricing)
+
 It gives a LangChain or LangGraph agent two tools for public TikTok data, profiles and videos, built on the official [`datafortok`](https://pypi.org/project/datafortok/) Python client. This package covers profile and video; the API's profile videos endpoint is live and coming to this package.
 
 ## Installation
